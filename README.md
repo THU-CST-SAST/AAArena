@@ -151,7 +151,7 @@ python scripts/practice.py --game pacman --rank 1 \
 
 ## Evaluation API access
 
-Request a personal evaluation token from the maintainers through a GitHub issue; never post tokens in an issue or commit them. Model-provider credentials and evaluation-service credentials are separate. Export the evaluation token only in the controller shell:
+[Get a personal evaluation token](https://101.42.12.204/arena/#token) by choosing a username and password. Registration issues a token immediately. Existing users can sign in and select **Generate API token** under **API access**. Save it privately when it appears. Tokens expire after 30 days, and generating a new one revokes the old one. Never post tokens in issues or commit them. Model-provider credentials and evaluation-service credentials are separate. Export the evaluation token only in the controller shell:
 
 ```bash
 export AA_ARENA_EVAL_URL="https://101.42.12.204"
@@ -160,7 +160,7 @@ export AA_ARENA_EVAL_TOKEN
 printf '\n'
 ```
 
-The endpoint has a trusted IP-address TLS certificate; no domain or disabled certificate verification is required. Each token has a run quota. There is no anonymous evaluation access. The main and ablation commands below route evaluations to the service automatically and fail explicitly if it is unavailable. They never download withheld strategy code. See [API requests, retries and errors](docs/evaluation-api.md).
+The endpoint has a trusted IP-address TLS certificate; no domain or disabled certificate verification is required. Each account can test against 128 opponents in small evaluations and run 16 full-pool evaluations per rolling 24 hours, with up to 3 outstanding jobs. See the [web and CLI guide](https://101.42.12.204/arena/user-guide). There is no anonymous evaluation access. The main and ablation commands below route evaluations to the service automatically and fail explicitly if it is unavailable. They never download withheld strategy code. See [API requests, retries and errors](docs/evaluation-api.md).
 
 Check API/harness compatibility before a full experiment. These checks make model API calls:
 
